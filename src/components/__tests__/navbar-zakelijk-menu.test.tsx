@@ -82,7 +82,9 @@ describe('Navbar (Zakelijk mega menu trigger)', () => {
 
     expect(hiddenInNav).toHaveLength(1);
     expect(
-      screen.getByRole('link', { name: 'Zakelijk' }).contains(hiddenInNav[0]),
+      screen
+        .getByRole('link', { name: 'Zakelijk' })
+        .contains(hiddenInNav.item(0)),
     ).toBe(true);
 
     expect(screen.getByRole('link', { name: 'Particulier' })).not.toHaveAttribute(

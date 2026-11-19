@@ -191,8 +191,8 @@ export default function TaxiEnWagenparkverzekering() {
       <PageHero
         title={PAGE_META.taxi.heading}
         description={INTRO_LEAD}
-        image="/mercedes.png"
-        frame="product"
+        image="/images/taxi-blauwe-kentekenplaat-amsterdam.jpg"
+        imagePosition="center 65%"
         ctaLabel="Offerte aanvragen"
         ctaHref={NAVIGATION_ROUTES.quote}
       />

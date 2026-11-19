@@ -3,7 +3,13 @@
 import { Box, Flex, Text } from '@chakra-ui/react';
 
 import Breadcrumb from '@/components/breadcrumb';
-import { ContentBlocks, ContentLink, PageCta } from '@/components/content';
+import {
+  ContentBlocks,
+  ContentLink,
+  MediaPlaceholder,
+  PageCta,
+  SectionImage,
+} from '@/components/content';
 import { UnifiedLayout } from '@/components/layout';
 import { NAVIGATION_ROUTES } from '@/constants/app';
 import {
@@ -26,6 +32,16 @@ export default function ArticleContent({ article }: ArticleContentProps) {
       <Flex direction="column" gap={SECTION_SPACING.medium}>
         <Flex as="article" direction="column" gap={PROSE_STACK_GAP}>
           <Text {...PARAGRAPH_STYLES.lead}>{article.intro}</Text>
+
+          {article.photo ?
+            <SectionImage
+              {...article.photo}
+              sizes="(min-width: 62em) 800px, 100vw"
+              eager
+            />
+          : article.photoPlaceholder ?
+            <MediaPlaceholder note="Fotokeuze nog te bepalen" />
+          : null}
 
           <ContentBlocks blocks={article.blocks} />
         </Flex>

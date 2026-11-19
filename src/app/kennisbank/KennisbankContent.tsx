@@ -30,7 +30,7 @@ export default function KennisbankContent({ groups }: KennisbankContentProps) {
       <PageHero
         title={PAGE_META.knowledgeBase.heading}
         description={INTRO_LEAD}
-        image="/slider-5.jpg"
+        image="/images/kennisbank-aantekeningen-maken.jpg"
         ctaLabel="Neem contact op"
         ctaHref={NAVIGATION_ROUTES.contact}
       />

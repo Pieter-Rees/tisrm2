@@ -15,6 +15,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   contact: 'Contact',
   downloads: 'Downloads',
   'schade-melden': 'Schade melden',
+  formulier: 'Schadeformulier',
   offerte: 'Offerte',
 };
 

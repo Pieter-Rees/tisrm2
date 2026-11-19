@@ -146,7 +146,7 @@ export default function Risicoadvies() {
       <PageHero
         title={PAGE_META.riskAdvice.heading}
         description={INTRO_LEAD}
-        image="/slider-4.jpg"
+        image="/images/risk-management-analyse-bureau.jpg"
         ctaLabel="Neem contact op"
         ctaHref={NAVIGATION_ROUTES.contact}
       />

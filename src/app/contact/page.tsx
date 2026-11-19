@@ -71,7 +71,7 @@ export default function Contact() {
       <PageHero
         title={PAGE_META.contact.heading}
         description="Heeft u vragen over uw verzekeringen, wilt u een offerte aanvragen of persoonlijk advies ontvangen? Neem gerust contact op met TIS Risk Managers. Wij helpen u graag verder."
-        image="/1.webp"
+        image="/images/contact-baxter-building-muiderstraat.jpg"
         ctaLabel="Offerte aanvragen"
         ctaHref={NAVIGATION_ROUTES.quote}
       />

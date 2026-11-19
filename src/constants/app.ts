@@ -60,6 +60,7 @@ export const NAVIGATION_ROUTES = {
   about: '/over-ons',
   contact: '/contact',
   damageReport: '/schade-melden',
+  damageReportForm: '/schade-melden/formulier',
   quote: '/offerte',
   downloads: '/downloads',
 } as const;

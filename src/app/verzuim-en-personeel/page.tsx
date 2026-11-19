@@ -5,16 +5,20 @@ import { Box, Flex } from '@chakra-ui/react';
 import Breadcrumb from '@/components/breadcrumb';
 import { ContentBlocks, PageCta } from '@/components/content';
 import { UnifiedLayout } from '@/components/layout';
+import PageHero from '@/components/page-hero';
 import { NAVIGATION_ROUTES, getKnowledgeArticlePath } from '@/constants/app';
 import { SECTION_SPACING } from '@/constants/typography';
 import { PAGE_META } from '@/lib/seo/pageMeta';
 import type { ContentBlock } from '@/types/content';
 
+const INTRO_LEAD =
+  'Wanneer een medewerker ziek wordt, lopen de loonkosten door terwijl het werk mogelijk moet worden opgevangen. Als werkgever bent u in beginsel verplicht om gedurende maximaal twee jaar het loon bij ziekte door te betalen.';
+
 const blocks: readonly ContentBlock[] = [
   {
     kind: 'paragraph',
     variant: 'lead',
-    text: 'Wanneer een medewerker ziek wordt, lopen de loonkosten door terwijl het werk mogelijk moet worden opgevangen. Als werkgever bent u in beginsel verplicht om gedurende maximaal twee jaar het loon bij ziekte door te betalen.',
+    text: INTRO_LEAD,
   },
   {
     kind: 'paragraph',
@@ -141,20 +145,27 @@ const blocks: readonly ContentBlock[] = [
 
 export default function VerzuimEnPersoneel() {
   return (
-    <UnifiedLayout
-      title={PAGE_META.absence.heading}
-      breadcrumb={<Breadcrumb />}
-    >
-      <Flex direction="column" gap={SECTION_SPACING.medium}>
-        <Box as="section">
-          <ContentBlocks blocks={blocks} />
-        </Box>
+    <>
+      <PageHero
+        title={PAGE_META.absence.heading}
+        description={INTRO_LEAD}
+        image="/images/verzuim-out-of-office-letterblokjes.jpg"
+        ctaLabel="Offerte aanvragen"
+        ctaHref={NAVIGATION_ROUTES.quote}
+      />
 
-        <PageCta
-          title="Vraag een berekening aan"
-          text="Wilt u weten wat uw verzuimrisico kost en wat een verzekering daarvoor doet? Wij adviseren u graag over de mogelijkheden, de verschillende dekkingen en de bijbehorende premies."
-        />
-      </Flex>
-    </UnifiedLayout>
+      <UnifiedLayout breadcrumb={<Breadcrumb />}>
+        <Flex direction="column" gap={SECTION_SPACING.medium}>
+          <Box as="section">
+            <ContentBlocks blocks={blocks} />
+          </Box>
+
+          <PageCta
+            title="Vraag een berekening aan"
+            text="Wilt u weten wat uw verzuimrisico kost en wat een verzekering daarvoor doet? Wij adviseren u graag over de mogelijkheden, de verschillende dekkingen en de bijbehorende premies."
+          />
+        </Flex>
+      </UnifiedLayout>
+    </>
   );
 }

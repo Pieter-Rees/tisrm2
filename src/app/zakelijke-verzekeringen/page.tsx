@@ -207,7 +207,7 @@ export default function ZakelijkeVerzekeringen() {
       <PageHero
         title={PAGE_META.businessInsurance.heading}
         description={INTRO_LEAD}
-        image="/slider-2.jpg"
+        image="/images/zakelijke-verzekeringen-vergaderruimte.jpg"
         ctaLabel="Offerte aanvragen"
         ctaHref={NAVIGATION_ROUTES.quote}
       />

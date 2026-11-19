@@ -285,7 +285,7 @@ export default function DamageForm() {
             <Box color="green.700" fontSize="4xl">
               <BsCheck2Circle />
             </Box>
-            <Heading as="h3" {...HEADING_STYLES.h3} color="green.700">
+            <Heading as="h2" {...HEADING_STYLES.h3} color="green.700">
               Schade verstuurd
             </Heading>
             <Text color="text.secondary">
@@ -321,7 +321,7 @@ export default function DamageForm() {
                 <BsExclamationTriangle size="20" />
               </Box>
               <Box>
-                <Heading as="h3" {...HEADING_STYLES.h4} color="red.700" mb="1">
+                <Heading as="h2" {...HEADING_STYLES.h4} color="red.700" mb="1">
                   Versturen mislukt
                 </Heading>
                 <Text fontSize="sm" color="red.600">

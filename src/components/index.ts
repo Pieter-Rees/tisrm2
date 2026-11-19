@@ -41,6 +41,7 @@ export { default as CallUs } from './call-us';
 export { default as MeldSchade } from './meld-schade';
 export { default as ContactInfo } from './contact-info';
 export { default as FooterLogos } from './footer-logos';
+export { default as PartnerLogos } from './partner-logos';
 
 // Animation components
 export * from './page-animation';

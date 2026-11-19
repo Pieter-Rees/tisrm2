@@ -28,6 +28,9 @@ const DOM_PROP_ALLOWLIST = new Set([
   'poster',
   'controls',
   'autoPlay',
+  'loading',
+  'fetchPriority',
+  'preload',
 ]);
 
 function isDomSafeProp(key) {

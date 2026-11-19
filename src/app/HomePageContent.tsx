@@ -12,6 +12,7 @@ import { PhotoVeil } from '@/components/media-frame';
 import MeldSchade from '@/components/meld-schade';
 import { COVER_HERO_MIN_HEIGHT } from '@/components/page-hero';
 import PageTransition from '@/components/page-transition';
+import PartnerLogos from '@/components/partner-logos';
 import { HomeFaq } from '@/components/seo/HomeFaq';
 import { ButtonLink } from '@/components/ui/button-link';
 import { NAVIGATION_ROUTES } from '@/constants/app';
@@ -270,6 +271,8 @@ export default function HomePageContent() {
               label="Naar schade melden"
             />
           </Flex>
+
+          <PartnerLogos />
 
           <ErrorBoundary>
             <Suspense fallback={<Loading />}>

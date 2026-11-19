@@ -104,6 +104,11 @@ const marketingRoutes: Array<{
     changeFrequency: 'monthly',
     priority: 0.7,
   },
+  {
+    path: NAVIGATION_ROUTES.damageReportForm,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  },
   ...KNOWLEDGE_ARTICLES.map(({ slug }) => ({
     path: getKnowledgeArticlePath(slug),
     changeFrequency: 'monthly' as const,

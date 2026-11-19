@@ -63,7 +63,7 @@ export default function BackgroundVideo() {
         muted
         loop
         playsInline
-        poster="/s-class.jpg"
+        poster="/images/home-grachtenpanden-amsterdam.jpg"
         src="/background.mp4"
         position="absolute"
         inset="0"

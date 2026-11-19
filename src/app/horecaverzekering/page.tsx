@@ -5,16 +5,20 @@ import { Box, Flex } from '@chakra-ui/react';
 import Breadcrumb from '@/components/breadcrumb';
 import { ContentBlocks, PageCta } from '@/components/content';
 import { UnifiedLayout } from '@/components/layout';
+import PageHero from '@/components/page-hero';
 import { NAVIGATION_ROUTES, getKnowledgeArticlePath } from '@/constants/app';
 import { SECTION_SPACING } from '@/constants/typography';
 import { PAGE_META } from '@/lib/seo/pageMeta';
 import type { ContentBlock } from '@/types/content';
 
+const INTRO_LEAD =
+  'Een horecabedrijf kent specifieke risico’s. Denk aan brand in de keuken, schade aan inventaris en goederen of tijdelijke sluiting na een calamiteit.';
+
 const blocks: readonly ContentBlock[] = [
   {
     kind: 'paragraph',
     variant: 'lead',
-    text: 'Een horecabedrijf kent specifieke risico’s. Denk aan brand in de keuken, schade aan inventaris en goederen of tijdelijke sluiting na een calamiteit.',
+    text: INTRO_LEAD,
   },
   {
     kind: 'paragraph',
@@ -180,20 +184,28 @@ const blocks: readonly ContentBlock[] = [
 
 export default function Horecaverzekering() {
   return (
-    <UnifiedLayout
-      title={PAGE_META.hospitality.heading}
-      breadcrumb={<Breadcrumb />}
-    >
-      <Flex direction="column" gap={SECTION_SPACING.medium}>
-        <Box as="section">
-          <ContentBlocks blocks={blocks} />
-        </Box>
+    <>
+      <PageHero
+        title={PAGE_META.hospitality.heading}
+        description={INTRO_LEAD}
+        image="/images/horeca-koks-in-actie.jpg"
+        imagePosition="center 65%"
+        ctaLabel="Offerte aanvragen"
+        ctaHref={NAVIGATION_ROUTES.quote}
+      />
 
-        <PageCta
-          title="Vraag een horecaverzekering aan"
-          text="Wilt u uw restaurant, café of andere horecaonderneming verzekeren? Of wilt u weten of uw huidige verzekeringen nog aansluiten bij uw bedrijfsactiviteiten? Wij adviseren u graag over de mogelijkheden."
-        />
-      </Flex>
-    </UnifiedLayout>
+      <UnifiedLayout breadcrumb={<Breadcrumb />}>
+        <Flex direction="column" gap={SECTION_SPACING.medium}>
+          <Box as="section">
+            <ContentBlocks blocks={blocks} />
+          </Box>
+
+          <PageCta
+            title="Vraag een horecaverzekering aan"
+            text="Wilt u uw restaurant, café of andere horecaonderneming verzekeren? Of wilt u weten of uw huidige verzekeringen nog aansluiten bij uw bedrijfsactiviteiten? Wij adviseren u graag over de mogelijkheden."
+          />
+        </Flex>
+      </UnifiedLayout>
+    </>
   );
 }

@@ -23,6 +23,20 @@ export const DOCUMENT_GROUPS: readonly DocumentGroup[] = [
           'Voor het vastleggen van de gegevens en omstandigheden bij een verkeersongeval.',
         link: '/documents/aanrijdingsformulier.pdf',
       },
+      {
+        id: 'getuigenverklaring',
+        title: 'Getuigenverklaring',
+        description:
+          'Voor het vastleggen van de verklaring van een getuige van het ongeval of incident.',
+        link: '/documents/getuigenverklaring.pdf',
+      },
+      {
+        id: 'schadeAangifteformulierAlgemeen',
+        title: 'Schade-aangifteformulier algemeen',
+        description:
+          'Voor het melden van schade die niet met een verkeersongeval te maken heeft, zoals brand-, water- of inbraakschade.',
+        link: '/documents/schade-aangifteformulier-algemeen.pdf',
+      },
     ],
   },
   {

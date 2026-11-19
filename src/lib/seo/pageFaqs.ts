@@ -55,7 +55,7 @@ export const PAGE_FAQS = {
     },
     {
       question: 'Hoe meld ik als particulier schade?',
-      answer: `Via het digitale formulier op ${NAVIGATION_ROUTES.damageReport}, per mail naar ${CONTACT_INFO.damageEmail} of telefonisch via ${CONTACT_INFO.phone}.`,
+      answer: `Via het digitale schadeformulier op ${NAVIGATION_ROUTES.damageReportForm}, per mail naar ${CONTACT_INFO.damageEmail} of telefonisch via ${CONTACT_INFO.phone}.`,
     },
   ] satisfies FaqItem[],
   businessInsurance: [

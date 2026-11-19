@@ -97,6 +97,13 @@ export const PAGE_META = {
     heading: 'Schade melden',
     path: NAVIGATION_ROUTES.damageReport,
   },
+  damageReportForm: {
+    title: 'Schadeformulier online invullen | TIS Risk Managers',
+    description:
+      'Vul het online schadeformulier van TIS Risk Managers in en stuur direct foto’s en documenten mee. Liever persoonlijk? Bel 020 636 8191.',
+    heading: 'Schademelding indienen',
+    path: NAVIGATION_ROUTES.damageReportForm,
+  },
   downloads: {
     title: 'Schadeformulieren downloaden | TIS Risk Managers',
     description:

@@ -5,16 +5,20 @@ import { Box, Flex } from '@chakra-ui/react';
 import Breadcrumb from '@/components/breadcrumb';
 import { ContentBlocks, PageCta } from '@/components/content';
 import { UnifiedLayout } from '@/components/layout';
+import PageHero from '@/components/page-hero';
 import { NAVIGATION_ROUTES, getKnowledgeArticlePath } from '@/constants/app';
 import { SECTION_SPACING } from '@/constants/typography';
 import { PAGE_META } from '@/lib/seo/pageMeta';
 import type { ContentBlock } from '@/types/content';
 
+const INTRO_LEAD =
+  'Bouw- en technische bedrijven hebben te maken met uiteenlopende risico’s. Denk aan schade tijdens bouwwerkzaamheden, diefstal van werkmaterieel of schade aan eigendommen tijdens montage en installatie.';
+
 const blocks: readonly ContentBlock[] = [
   {
     kind: 'paragraph',
     variant: 'lead',
-    text: 'Bouw- en technische bedrijven hebben te maken met uiteenlopende risico’s. Denk aan schade tijdens bouwwerkzaamheden, diefstal van werkmaterieel of schade aan eigendommen tijdens montage en installatie.',
+    text: INTRO_LEAD,
   },
   {
     kind: 'paragraph',
@@ -158,20 +162,27 @@ const blocks: readonly ContentBlock[] = [
 
 export default function BouwEnTechniek() {
   return (
-    <UnifiedLayout
-      title={PAGE_META.construction.heading}
-      breadcrumb={<Breadcrumb />}
-    >
-      <Flex direction="column" gap={SECTION_SPACING.medium}>
-        <Box as="section">
-          <ContentBlocks blocks={blocks} />
-        </Box>
+    <>
+      <PageHero
+        title={PAGE_META.construction.heading}
+        description={INTRO_LEAD}
+        image="/images/bouw-graafmachine-op-bouwterrein.jpg"
+        ctaLabel="Offerte aanvragen"
+        ctaHref={NAVIGATION_ROUTES.quote}
+      />
 
-        <PageCta
-          title="Vraag een offerte aan"
-          text="Wilt u uw bouwproject, werkmaterieel of technische onderneming verzekeren? Bel ons voor een gesprek over uw projecten en materieel."
-        />
-      </Flex>
-    </UnifiedLayout>
+      <UnifiedLayout breadcrumb={<Breadcrumb />}>
+        <Flex direction="column" gap={SECTION_SPACING.medium}>
+          <Box as="section">
+            <ContentBlocks blocks={blocks} />
+          </Box>
+
+          <PageCta
+            title="Vraag een offerte aan"
+            text="Wilt u uw bouwproject, werkmaterieel of technische onderneming verzekeren? Bel ons voor een gesprek over uw projecten en materieel."
+          />
+        </Flex>
+      </UnifiedLayout>
+    </>
   );
 }

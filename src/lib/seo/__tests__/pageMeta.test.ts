@@ -31,6 +31,9 @@ describe('PAGE_META', () => {
     expect(PAGE_META.taxi.path).toBe(NAVIGATION_ROUTES.taxi);
     expect(PAGE_META.riskAdvice.path).toBe(NAVIGATION_ROUTES.riskAdvice);
     expect(PAGE_META.damageReport.path).toBe(NAVIGATION_ROUTES.damageReport);
+    expect(PAGE_META.damageReportForm.path).toBe(
+      NAVIGATION_ROUTES.damageReportForm,
+    );
   });
 });
 

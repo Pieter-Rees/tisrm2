@@ -1,5 +1,6 @@
 'use client';
 
+import MediaPlaceholder from '@/components/content/media-placeholder';
 import MediaFrame, { PhotoVeil } from '@/components/media-frame';
 import { ButtonLink } from '@/components/ui/button-link';
 import { isProductImage } from '@/constants/images';
@@ -17,7 +18,8 @@ export const COVER_HERO_MIN_HEIGHT = {
   md: '72vh',
 } as const;
 
-function resolveFrame(image: string, frame: HeroFrame): HeroFrame {
+function resolveFrame(image: string | undefined, frame: HeroFrame): HeroFrame {
+  if (!image) return 'cover';
   if (isProductImage(image)) return 'product';
   if (frame === 'portrait') return 'portrait';
   return 'cover';
@@ -26,8 +28,11 @@ function resolveFrame(image: string, frame: HeroFrame): HeroFrame {
 export interface PageHeroProps {
   title: string;
   description?: string;
-  image: string;
+  /** Leave out while the photo choice is still open; the hero shows a placeholder. */
+  image?: string;
   imageAlt?: string;
+  /** CSS `object-position` focal point for the cover crop. */
+  imagePosition?: string;
   frame?: HeroFrame;
   ctaLabel?: string;
   ctaHref?: string;
@@ -40,6 +45,7 @@ const PageHero = ({
   description,
   image,
   imageAlt,
+  imagePosition,
   frame = 'cover',
   ctaLabel,
   ctaHref,
@@ -60,9 +66,19 @@ const PageHero = ({
       bg={isCover ? undefined : 'navy.800'}
     >
       {isCover && (
-        <Box position="absolute" inset="0">
-          <MediaFrame src={image} alt="" height="100%" />
-          <PhotoVeil />
+        <Box position="absolute" inset="0" aria-hidden="true">
+          {image ?
+            <>
+              <MediaFrame
+                src={image}
+                alt=""
+                height="100%"
+                {...(imagePosition && { objectPosition: imagePosition })}
+                priority
+              />
+              <PhotoVeil />
+            </>
+          : <MediaPlaceholder onDark aspectRatio="auto" contentAlign="top" />}
         </Box>
       )}
       <Container

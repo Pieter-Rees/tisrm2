@@ -5,16 +5,20 @@ import { Box, Flex } from '@chakra-ui/react';
 import Breadcrumb from '@/components/breadcrumb';
 import { ContentBlocks, PageCta } from '@/components/content';
 import { UnifiedLayout } from '@/components/layout';
-import { getKnowledgeArticlePath } from '@/constants/app';
+import PageHero from '@/components/page-hero';
+import { NAVIGATION_ROUTES, getKnowledgeArticlePath } from '@/constants/app';
 import { SECTION_SPACING } from '@/constants/typography';
 import { PAGE_META } from '@/lib/seo/pageMeta';
 import type { ContentBlock } from '@/types/content';
+
+const INTRO_LEAD =
+  'Als ondernemer kunt u aansprakelijk worden gesteld voor schade die ontstaat door uw bedrijfsactiviteiten, producten of professionele dienstverlening. De financiële gevolgen hiervan kunnen aanzienlijk zijn.';
 
 const blocks: readonly ContentBlock[] = [
   {
     kind: 'paragraph',
     variant: 'lead',
-    text: 'Als ondernemer kunt u aansprakelijk worden gesteld voor schade die ontstaat door uw bedrijfsactiviteiten, producten of professionele dienstverlening. De financiële gevolgen hiervan kunnen aanzienlijk zijn.',
+    text: INTRO_LEAD,
   },
   {
     kind: 'paragraph',
@@ -145,20 +149,27 @@ const blocks: readonly ContentBlock[] = [
 
 export default function Aansprakelijkheidsverzekering() {
   return (
-    <UnifiedLayout
-      title={PAGE_META.liability.heading}
-      breadcrumb={<Breadcrumb />}
-    >
-      <Flex direction="column" gap={SECTION_SPACING.medium}>
-        <Box as="section">
-          <ContentBlocks blocks={blocks} />
-        </Box>
+    <>
+      <PageHero
+        title={PAGE_META.liability.heading}
+        description={INTRO_LEAD}
+        image="/images/aansprakelijkheid-waarschuwingsbord-gladde-vloer.jpg"
+        ctaLabel="Offerte aanvragen"
+        ctaHref={NAVIGATION_ROUTES.quote}
+      />
 
-        <PageCta
-          title="Vraag een aansprakelijkheidsverzekering aan"
-          text="Wilt u uw bedrijfsaansprakelijkheid of beroepsaansprakelijkheid verzekeren? Niet zeker welke dekking u nodig heeft? Bel ons, dan lopen wij het met u door."
-        />
-      </Flex>
-    </UnifiedLayout>
+      <UnifiedLayout breadcrumb={<Breadcrumb />}>
+        <Flex direction="column" gap={SECTION_SPACING.medium}>
+          <Box as="section">
+            <ContentBlocks blocks={blocks} />
+          </Box>
+
+          <PageCta
+            title="Vraag een aansprakelijkheidsverzekering aan"
+            text="Wilt u uw bedrijfsaansprakelijkheid of beroepsaansprakelijkheid verzekeren? Niet zeker welke dekking u nodig heeft? Bel ons, dan lopen wij het met u door."
+          />
+        </Flex>
+      </UnifiedLayout>
+    </>
   );
 }

@@ -42,6 +42,53 @@ describe('knowledge base data', () => {
     });
   });
 
+  it('attaches lead photos to exactly three articles with valid metadata', () => {
+    const expectedSlugs = [
+      'tx-keurmerk-verzekeringen',
+      'verzekeringen-restaurant-cafe',
+      'car-verzekering-uitleg',
+    ];
+
+    const withPhoto = KNOWLEDGE_ARTICLES.filter(article => article.photo);
+    expect(withPhoto).toHaveLength(3);
+    expect(withPhoto.map(article => article.slug).sort()).toEqual(
+      [...expectedSlugs].sort(),
+    );
+
+    withPhoto.forEach(article => {
+      const { photo } = article;
+      expect(photo).toBeDefined();
+      expect(photo!.src.length).toBeGreaterThan(0);
+      expect(photo!.src).toMatch(/^\/images\/kennisbank\//);
+      expect(photo!.alt.length).toBeGreaterThan(0);
+      expect(photo!.width).toBeGreaterThan(0);
+      expect(photo!.height).toBeGreaterThan(0);
+    });
+
+    KNOWLEDGE_ARTICLES.forEach(article => {
+      expect(Boolean(article.photo && article.photoPlaceholder)).toBe(false);
+    });
+  });
+
+  it('marks exactly seven articles as awaiting a photo choice', () => {
+    const expectedSlugs = [
+      'wagenparkverzekering-of-losse-polissen',
+      'taxiverzekering-vergelijken',
+      'vve-onderverzekering-herbouwwaarde',
+      'huurderving-verhuurd-vastgoed',
+      'wat-kost-een-zieke-medewerker',
+      'verzuimverzekering-conventioneel-of-stop-loss',
+      'goedkope-zakelijke-verzekering',
+    ];
+
+    const flagged = KNOWLEDGE_ARTICLES.filter(
+      article => article.photoPlaceholder,
+    );
+    expect(flagged.map(article => article.slug).sort()).toEqual(
+      [...expectedSlugs].sort(),
+    );
+  });
+
   it('builds knowledge article paths under the index route', () => {
     expect(getKnowledgeArticlePath('tx-keurmerk-verzekeringen')).toBe(
       `${NAVIGATION_ROUTES.knowledgeBase}/tx-keurmerk-verzekeringen`,

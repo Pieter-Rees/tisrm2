@@ -5,16 +5,20 @@ import { Box, Flex } from '@chakra-ui/react';
 import Breadcrumb from '@/components/breadcrumb';
 import { ContentBlocks, PageCta } from '@/components/content';
 import { UnifiedLayout } from '@/components/layout';
-import { getKnowledgeArticlePath } from '@/constants/app';
+import PageHero from '@/components/page-hero';
+import { NAVIGATION_ROUTES, getKnowledgeArticlePath } from '@/constants/app';
 import { SECTION_SPACING } from '@/constants/typography';
 import { PAGE_META } from '@/lib/seo/pageMeta';
 import type { ContentBlock } from '@/types/content';
+
+const INTRO_LEAD =
+  'Voor Verenigingen van Eigenaren (VvE’s), verhuurders en vastgoedbeleggers verzorgen wij passende verzekeringen voor gebouwen en de risico’s die bij het bezit en beheer van vastgoed horen.';
 
 const blocks: readonly ContentBlock[] = [
   {
     kind: 'paragraph',
     variant: 'lead',
-    text: 'Voor Verenigingen van Eigenaren (VvE’s), verhuurders en vastgoedbeleggers verzorgen wij passende verzekeringen voor gebouwen en de risico’s die bij het bezit en beheer van vastgoed horen.',
+    text: INTRO_LEAD,
   },
   {
     kind: 'paragraph',
@@ -154,20 +158,27 @@ const blocks: readonly ContentBlock[] = [
 
 export default function VastgoedEnVve() {
   return (
-    <UnifiedLayout
-      title={PAGE_META.realEstate.heading}
-      breadcrumb={<Breadcrumb />}
-    >
-      <Flex direction="column" gap={SECTION_SPACING.medium}>
-        <Box as="section">
-          <ContentBlocks blocks={blocks} />
-        </Box>
+    <>
+      <PageHero
+        title={PAGE_META.realEstate.heading}
+        description={INTRO_LEAD}
+        image="/images/vastgoed-vve-panden-amsterdam.jpg"
+        ctaLabel="Offerte aanvragen"
+        ctaHref={NAVIGATION_ROUTES.quote}
+      />
 
-        <PageCta
-          title="Vraag een offerte aan"
-          text="Wilt u uw vastgoed, verhuurde pand of VvE verzekeren? Of bent u benieuwd of uw bestaande verzekering nog goed aansluit bij uw situatie? Bel of mail ons voor een offerte of een second opinion op uw huidige pakket."
-        />
-      </Flex>
-    </UnifiedLayout>
+      <UnifiedLayout breadcrumb={<Breadcrumb />}>
+        <Flex direction="column" gap={SECTION_SPACING.medium}>
+          <Box as="section">
+            <ContentBlocks blocks={blocks} />
+          </Box>
+
+          <PageCta
+            title="Vraag een offerte aan"
+            text="Wilt u uw vastgoed, verhuurde pand of VvE verzekeren? Of bent u benieuwd of uw bestaande verzekering nog goed aansluit bij uw situatie? Bel of mail ons voor een offerte of een second opinion op uw huidige pakket."
+          />
+        </Flex>
+      </UnifiedLayout>
+    </>
   );
 }

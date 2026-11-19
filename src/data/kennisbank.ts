@@ -24,6 +24,10 @@ export type KnowledgeArticle = {
   summary: string;
   /** Opening paragraph, rendered as lead text. */
   intro: string;
+  /** Set while the photo choice is still open; the article shows a placeholder. */
+  photoPlaceholder?: boolean;
+  /** Lead photo of the article. `width`/`height` are the intrinsic pixel sizes. */
+  photo?: { src: string; alt: string; width: number; height: number };
   blocks: readonly ContentBlock[];
 };
 
@@ -50,6 +54,12 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
       'Welke verzekeringseisen gelden voor taxibedrijven met het TX Keurmerk en waar moet u op letten?',
     intro:
       'Het TX Keurmerk stelt eisen aan taxibedrijven op het gebied van bedrijfsvoering, personeel en verzekeringen. Dat laatste onderdeel leidt in de praktijk tot de meeste misverstanden, omdat ondernemers ervan uitgaan dat hun gewone taxiverzekering voldoende is. Dat is lang niet altijd zo.',
+    photo: {
+      src: '/images/kennisbank/tx-keurmerk-sticker.jpg',
+      alt: 'TX Keurmerk-sticker op de voorruit van een taxi',
+      width: 678,
+      height: 452,
+    },
     blocks: [
       {
         kind: 'callout',
@@ -164,6 +174,7 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
       'Wanneer kan een wagenparkverzekering interessant zijn en welke factoren bepalen de premie en voorwaarden?',
     intro:
       'Rijdt u met meerdere voertuigen, dan komt vroeg of laat de vraag of u ze los verzekert of onderbrengt in één wagenparkpolis. Het antwoord hangt af van meer dan alleen het aantal auto’s, al is dat wel het makkelijkste startpunt.',
+    photoPlaceholder: true,
     blocks: [
       {
         kind: 'heading',
@@ -296,6 +307,7 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
       'Waar moet u naast de premie op letten bij het vergelijken van taxiverzekeringen? Over dekkingen, eigen risico’s, voorwaarden en schadeafhandeling.',
     intro:
       'Zoekt u naar de beste taxiverzekering, dan komt u al snel uit bij lijstjes die sorteren op premie. Begrijpelijk, want premie is het makkelijkst te vergelijken. Het is alleen zelden het punt waarop polissen werkelijk van elkaar verschillen.',
+    photoPlaceholder: true,
     blocks: [
       {
         kind: 'paragraph',
@@ -449,6 +461,7 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
       'Over herbouwwaarde, taxatie en wat er gebeurt als uw verzekerde som te laag staat.',
     intro:
       'Dit is het probleem dat wij bij nieuwe VvE-relaties het vaakst tegenkomen, en het is er een met grote gevolgen. De verzekerde som op de opstalpolis staat al jaren op hetzelfde bedrag, terwijl de bouwkosten in die periode fors zijn gestegen. Bij schade blijkt dan dat de vereniging een deel zelf moet dragen.',
+    photoPlaceholder: true,
     blocks: [
       { kind: 'heading', level: 2, text: 'Hoe onderverzekering ontstaat' },
       {
@@ -536,6 +549,7 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
       'Bij schade aan een verhuurd pand kunnen huurinkomsten wegvallen. Hoe werkt de dekking voor huurderving en wanneer kunt u aanspraak maken op een vergoeding?',
     intro:
       'Brand, een gesprongen leiding of ernstige stormschade: uw pand is tijdelijk onbewoonbaar en uw huurder vertrekt. De opstalverzekering betaalt het herstel, maar wie betaalt de huur die u in de tussentijd misloopt? Daarvoor bestaat de huurdervingsdekking, en die ontbreekt vaker dan u zou verwachten.',
+    photoPlaceholder: true,
     blocks: [
       {
         kind: 'heading',
@@ -630,6 +644,12 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
       'Een overzicht van belangrijke horecaverzekeringen, waaronder inventaris en goederen, bedrijfsschade, aansprakelijkheid en aanvullende dekkingen.',
     intro:
       'In de horeca liggen de marges dun en de risico’s dicht op elkaar. Open vuur, hete olie, veel mensen in een kleine ruimte en een voorraad die bederft zodra de koeling uitvalt. Hieronder staat per dekking wat hij doet, waar polissen in de praktijk tegenvallen en wanneer u hem nodig heeft.',
+    photo: {
+      src: '/images/kennisbank/restaurant-cafe-bar.jpg',
+      alt: 'Gasten aan de bar van een café met tapinstallatie en glaswerk',
+      width: 1600,
+      height: 1067,
+    },
     blocks: [
       {
         kind: 'heading',
@@ -1019,6 +1039,12 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
       'Een uitleg van de zes mogelijke rubrieken van een CAR-verzekering en het verschil tussen een projectverzekering en een doorlopende CAR-verzekering.',
     intro:
       'CAR staat voor Construction All Risks. Het is de bouwverzekering die het werk zelf verzekert tijdens de uitvoering, plus alles wat daar tijdens de bouw omheen misgaat. Zonder CAR draagt de aannemer of de opdrachtgever de schade aan het werk zelf, en dat zijn zelden kleine bedragen.',
+    photo: {
+      src: '/images/kennisbank/car-verzekering-bouwstaal.jpg',
+      alt: 'Vlechtwerk van betonstaal op een bouwproject tegen een blauwe lucht',
+      width: 1600,
+      height: 1067,
+    },
     blocks: [
       { kind: 'heading', level: 2, text: 'De zes rubrieken' },
       {
@@ -1154,6 +1180,7 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
       'Welke kosten komen kijken bij ziekteverzuim, naast het loon dat u als werkgever moet doorbetalen? Met aandacht voor werkgeverslasten en bijkomende kosten.',
     intro:
       'De meeste werkgevers rekenen met het brutoloon dat doorbetaald moet worden. De werkelijke kosten liggen aanzienlijk hoger, omdat er posten doorlopen die niet op het loonstrookje staan. Hieronder een rekenvoorbeeld.',
+    photoPlaceholder: true,
     blocks: [
       { kind: 'heading', level: 2, text: 'Waar u wettelijk aan vastzit' },
       {
@@ -1259,6 +1286,7 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
       'Het verschil in dekking en eigen risico, en bij welke loonsom welke vorm doorgaans beter uitpakt.',
     intro:
       'Dit is de keuze die het grootste verschil maakt in uw premie, en tegelijk de keuze die het slechtst wordt uitgelegd. Allebei de vormen verzekeren uw loondoorbetaling bij ziekte, maar ze doen dat op een fundamenteel andere manier.',
+    photoPlaceholder: true,
     blocks: [
       {
         kind: 'heading',
@@ -1391,6 +1419,7 @@ export const KNOWLEDGE_ARTICLES: readonly KnowledgeArticle[] = [
       'Waar moet u op letten bij het vergelijken van zakelijke verzekeringen? Over premies, dekkingen, eigen risico’s en polisvoorwaarden.',
     intro:
       'Zoekt u op een goedkope zakelijke verzekering, dan is dat volkomen logisch: premie is een vaste last en elke euro die u bespaart is er één. Wij zijn alleen eerlijk over één ding, en dat zegt u elke adviseur na: de goedkoopste polis is zelden de voordeligste.',
+    photoPlaceholder: true,
     blocks: [
       {
         kind: 'paragraph',

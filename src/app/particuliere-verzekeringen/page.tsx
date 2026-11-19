@@ -161,7 +161,8 @@ export default function ParticuliereVerzekeringen() {
       <PageHero
         title={PAGE_META.personalInsurance.heading}
         description={INTRO_LEAD}
-        image="/slider-1.jpg"
+        image="/images/particulier-woonhuis-rieten-dak.jpg"
+        imagePosition="center 40%"
         ctaLabel="Offerte aanvragen"
         ctaHref={NAVIGATION_ROUTES.quote}
       />

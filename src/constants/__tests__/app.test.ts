@@ -78,6 +78,7 @@ describe('App Constants', () => {
       expect(NAVIGATION_ROUTES.about).toBe('/over-ons');
       expect(NAVIGATION_ROUTES.contact).toBe('/contact');
       expect(NAVIGATION_ROUTES.damageReport).toBe('/schade-melden');
+      expect(NAVIGATION_ROUTES.damageReportForm).toBe('/schade-melden/formulier');
       expect(NAVIGATION_ROUTES.quote).toBe('/offerte');
       expect(NAVIGATION_ROUTES.downloads).toBe('/downloads');
     });
