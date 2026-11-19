@@ -104,7 +104,7 @@ export default function Contact() {
             </GridItem>
             <GridItem display="flex" flexDirection="column" minW="0">
               <SectionImage
-                src="/bb.jpg"
+                src="/images/contact-baxter-building-muiderstraat.jpg"
                 alt="Kantoor van TIS Risk Managers aan de Muiderstraat in Amsterdam"
                 width={1800}
                 height={1201}

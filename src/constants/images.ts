@@ -1,4 +1,4 @@
-const productImageSources = ['/mercedes.png', '/audi.png'];
+const productImageSources: readonly string[] = [];
 
 /** Product shots get a padded navy stage instead of a full-bleed crop. */
 export function isProductImage(src: string | undefined | null): boolean {

@@ -43,4 +43,14 @@ describe('HomePageContent', () => {
     expect(heroHeading.textContent).not.toContain(HERO_TAGLINE);
     expect(screen.getByText(HERO_TAGLINE)).toBeInTheDocument();
   });
+
+  it('uses the grachtenpanden photo as the home hero instead of the old video', () => {
+    render(<HomePageContent />);
+
+    const heroImage = document.querySelector(
+      'img[src="/images/home-grachtenpanden-amsterdam.jpg"]',
+    );
+    expect(heroImage).toBeInTheDocument();
+    expect(document.querySelector('video')).not.toBeInTheDocument();
+  });
 });

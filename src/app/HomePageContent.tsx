@@ -3,12 +3,11 @@
 import { Box, Container, Flex, Heading, Text } from '@chakra-ui/react';
 import { Suspense, lazy } from 'react';
 
-import BackgroundVideo from '@/components/background-video';
 import { ContentLink, LinkTile } from '@/components/content';
 import ErrorBoundary from '@/components/error-boundary';
 import { UnifiedLayout } from '@/components/layout';
 import Loading from '@/components/loading';
-import { PhotoVeil } from '@/components/media-frame';
+import MediaFrame, { PhotoVeil } from '@/components/media-frame';
 import MeldSchade from '@/components/meld-schade';
 import { COVER_HERO_MIN_HEIGHT } from '@/components/page-hero';
 import PageTransition from '@/components/page-transition';
@@ -25,6 +24,8 @@ import {
   SECTION_SPACING,
 } from '@/constants/typography';
 import { DESIGN_BUTTON_STYLES } from '@/styles/components/button.styles';
+
+const HOME_HERO_IMAGE = '/images/home-grachtenpanden-amsterdam.jpg';
 
 const CallToAction = lazy(() => import('@/components/call-to-action'));
 const Talker = lazy(() => import('@/components/talker'));
@@ -84,8 +85,10 @@ export default function HomePageContent() {
         minHeight={COVER_HERO_MIN_HEIGHT}
         overflow="hidden"
       >
-        <BackgroundVideo />
-        <PhotoVeil />
+        <Box position="absolute" inset="0" aria-hidden="true">
+          <MediaFrame src={HOME_HERO_IMAGE} alt="" height="100%" priority />
+          <PhotoVeil />
+        </Box>
         <Container
           {...PAGE_CONTAINER}
           position="relative"
