@@ -41,3 +41,6 @@ Hoofdpagina_s/
 # raw Google Drive asset drops, not part of the build
 /_drive-assets/
 /website-*.zip
+
+# Payload CMS local database and uploads
+/data/

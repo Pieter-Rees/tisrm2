@@ -2,53 +2,32 @@ import type { MetadataRoute } from 'next';
 
 import { APP_CONFIG } from '@/constants/app';
 
-/** `output: export` refuses metadata routes that are not pinned to static. */
-export const dynamic = 'force-static';
+/**
+ * Crawlers named in their own group ignore the `*` group, so every group
+ * repeats the CMS paths that must stay out of search results.
+ */
+const DISALLOWED_PATHS = ['/admin', '/api'];
+
+const USER_AGENTS = [
+  '*',
+  'Googlebot',
+  'Bingbot',
+  'GPTBot',
+  'ChatGPT-User',
+  'PerplexityBot',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'anthropic-ai',
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-      },
-      {
-        userAgent: 'Bingbot',
-        allow: '/',
-      },
-      {
-        userAgent: 'GPTBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'ChatGPT-User',
-        allow: '/',
-      },
-      {
-        userAgent: 'PerplexityBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'ClaudeBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'Claude-SearchBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'Claude-User',
-        allow: '/',
-      },
-      {
-        userAgent: 'anthropic-ai',
-        allow: '/',
-      },
-    ],
+    rules: USER_AGENTS.map(userAgent => ({
+      userAgent,
+      allow: '/',
+      disallow: DISALLOWED_PATHS,
+    })),
     sitemap: `${APP_CONFIG.url}/sitemap.xml`,
   };
 }

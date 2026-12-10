@@ -90,6 +90,14 @@ export const PAGE_META = {
     heading: 'Kennisbank',
     path: NAVIGATION_ROUTES.knowledgeBase,
   },
+  news: {
+    title: 'Nieuws over verzekeringen en risicobeheer | TIS Risk Managers',
+    description:
+      'Het laatste nieuws van TIS Risk Managers: ontwikkelingen in verzekeringen, risicobeheer en ons kantoor in Amsterdam.',
+    heading: 'Nieuws',
+    lead: 'Het laatste nieuws van TIS Risk Managers: ontwikkelingen in verzekeringen, risicobeheer en ons kantoor.',
+    path: NAVIGATION_ROUTES.news,
+  },
   about: {
     title: 'Over TIS Risk Managers | Assurantiekantoor Amsterdam',
     description:

@@ -89,6 +89,7 @@ const HStack = createChakraMock('HStack');
 const VStack = createChakraMock('VStack');
 const Container = createChakraMock('Container');
 const SimpleGrid = createChakraMock('SimpleGrid');
+const VisuallyHidden = createChakraMock('VisuallyHidden', 'span');
 
 const chakra = tag => createChakraMock('Chakra', tag);
 
@@ -111,5 +112,6 @@ module.exports = {
   VStack,
   Container,
   SimpleGrid,
+  VisuallyHidden,
   createChakraMock,
 };

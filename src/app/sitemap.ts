@@ -2,15 +2,19 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { MetadataRoute } from 'next';
+import { connection } from 'next/server';
 
 import {
   APP_CONFIG,
   NAVIGATION_ROUTES,
   getKnowledgeArticlePath,
+  getNewsArticlePath,
 } from '@/constants/app';
 import { KNOWLEDGE_ARTICLES } from '@/data/kennisbank';
+import { getAllNewsSlugsForSitemap } from '@/lib/news/queries';
 
-const appDir = join(process.cwd(), 'src', 'app');
+/** The public pages live in the (site) route group. */
+const appDir = join(process.cwd(), 'src', 'app', '(site)');
 
 /**
  * Newest modification time of the files that make up a route, so every URL
@@ -121,14 +125,53 @@ const marketingRoutes: Array<{
   })),
 ];
 
-/** `output: export` refuses metadata routes that are not pinned to static. */
-export const dynamic = 'force-static';
+const toUrl = (path: string) => `${APP_CONFIG.url}${path === '/' ? '' : path}`;
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return marketingRoutes.map(({ path, changeFrequency, priority }) => ({
-    url: `${APP_CONFIG.url}${path === '/' ? '' : path}`,
+/**
+ * Live news posts, read at request time. A database problem must not take
+ * the rest of the sitemap down, so it degrades to no posts.
+ */
+async function getNewsEntries(): Promise<MetadataRoute.Sitemap> {
+  let posts: Awaited<ReturnType<typeof getAllNewsSlugsForSitemap>> = [];
+  try {
+    posts = await getAllNewsSlugsForSitemap();
+  } catch (error) {
+    console.error('Sitemap: nieuwsberichten konden niet worden geladen.', error);
+  }
+
+  const newest = posts.reduce<string | undefined>(
+    (latest, { updatedAt }) => (!latest || updatedAt > latest ? updatedAt : latest),
+    undefined,
+  );
+
+  return [
+    {
+      url: toUrl(NAVIGATION_ROUTES.news),
+      lastModified: newest
+        ? new Date(newest)
+        : getRouteLastModified(NAVIGATION_ROUTES.news),
+      changeFrequency: 'daily',
+      priority: 0.7,
+    },
+    ...posts.map(({ slug, updatedAt }) => ({
+      url: toUrl(getNewsArticlePath(slug)),
+      lastModified: new Date(updatedAt),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ];
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // News posts come from the CMS: render per request, never at build time.
+  await connection();
+
+  const marketing = marketingRoutes.map(({ path, changeFrequency, priority }) => ({
+    url: toUrl(path),
     lastModified: getRouteLastModified(path),
     changeFrequency,
     priority,
   }));
+
+  return [...marketing, ...(await getNewsEntries())];
 }

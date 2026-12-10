@@ -232,23 +232,41 @@ type ArticleSchemaInput = {
   headline: string;
   description: string;
   path: string;
+  /** `NewsArticle` for news posts; defaults to `Article`. */
+  type?: 'Article' | 'NewsArticle';
+  /** ISO 8601 date-time strings. */
+  datePublished?: string | undefined;
+  dateModified?: string | undefined;
+  /** Image URL, absolute or site-relative. */
+  image?: string | undefined;
 };
 
 export function getArticleSchema({
   headline,
   description,
   path,
+  type = 'Article',
+  datePublished,
+  dateModified,
+  image,
 }: ArticleSchemaInput) {
   const url = toAbsoluteUrl(path);
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': type,
     '@id': `${url}/#article`,
     headline,
     description,
     url,
     inLanguage: 'nl-NL',
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified || datePublished
+      ? { dateModified: dateModified ?? datePublished }
+      : {}),
+    ...(image
+      ? { image: [/^https?:\/\//.test(image) ? image : toAbsoluteUrl(image)] }
+      : {}),
     author: {
       '@id': organizationId,
     },
@@ -256,4 +274,13 @@ export function getArticleSchema({
       '@id': organizationId,
     },
   };
+}
+
+type NewsArticleSchemaInput = Omit<ArticleSchemaInput, 'type' | 'datePublished'> & {
+  datePublished: string;
+};
+
+/** Schema.org NewsArticle for a news post. */
+export function getNewsArticleSchema(input: NewsArticleSchemaInput) {
+  return getArticleSchema({ ...input, type: 'NewsArticle' });
 }

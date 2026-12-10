@@ -59,6 +59,7 @@ export const NAVIGATION_ROUTES = {
   personalInsurance: '/particuliere-verzekeringen',
   riskAdvice: '/risicoadvies',
   knowledgeBase: '/kennisbank',
+  news: '/nieuws',
   about: '/over-ons',
   contact: '/contact',
   damageReport: '/schade-melden',
@@ -70,6 +71,11 @@ export const NAVIGATION_ROUTES = {
 /** Knowledge articles sit one level under the kennisbank hub. */
 export function getKnowledgeArticlePath(slug: string): string {
   return `${NAVIGATION_ROUTES.knowledgeBase}/${slug}`;
+}
+
+/** News posts sit one level under the news overview. */
+export function getNewsArticlePath(slug: string): string {
+  return `${NAVIGATION_ROUTES.news}/${slug}`;
 }
 
 /** Top level navigation, shared by the navbar and the mobile side nav. */

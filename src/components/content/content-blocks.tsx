@@ -17,7 +17,16 @@ import {
 import { toSectionId } from '@/lib/section-id';
 import type { ContentBlock } from '@/types/content';
 
-export function ContentLink({ href, label }: { href: string; label: string }) {
+export function ContentLink({
+  href,
+  label,
+  ariaLabel,
+}: {
+  href: string;
+  label: string;
+  /** Accessible name when the visible label alone is ambiguous. */
+  ariaLabel?: string | undefined;
+}) {
   return (
     <Box
       asChild
@@ -31,7 +40,7 @@ export function ContentLink({ href, label }: { href: string; label: string }) {
       transition="color 0.2s ease"
       _hover={{ color: 'blue.900' }}
     >
-      <Link href={href as Route}>
+      <Link href={href as Route} aria-label={ariaLabel}>
         {label}
         <BsArrowRight aria-hidden="true" />
       </Link>

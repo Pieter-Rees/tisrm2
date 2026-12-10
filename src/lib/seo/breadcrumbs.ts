@@ -12,6 +12,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   'particuliere-verzekeringen': 'Particuliere verzekeringen',
   risicoadvies: 'Risk Management',
   kennisbank: 'Kennisbank',
+  nieuws: 'Nieuws',
   'over-ons': 'Over ons',
   contact: 'Contact',
   downloads: 'Downloads',

@@ -4,9 +4,10 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        NODE_VERSION: "26"
+        NODE_VERSION: "26.13-alpine"
       pull: true
     container_name: tisrm2-frontend
+    restart: unless-stopped
     ports:
       - "3011:3011"
     environment:
@@ -14,8 +15,20 @@ services:
       - PORT=3011
       - HOSTNAME=0.0.0.0
       - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+      - NEXT_PUBLIC_SERVER_URL=${NEXT_PUBLIC_SERVER_URL:-https://tisrm.nl}
+      - DATABASE_URL=file:/data/payload.db
+      - MEDIA_DIR=/data/media
+      # Required. Set these in a .env file next to this compose file.
+      - PAYLOAD_SECRET=${PAYLOAD_SECRET:?PAYLOAD_SECRET is required}
+      - CRON_SECRET=${CRON_SECRET:?CRON_SECRET is required}
+    volumes:
+      # SQLite database (payload.db) and uploads (media/). Back this up.
+      - tisrm2-data:/data
     networks:
       - app-network
+
+volumes:
+  tisrm2-data:
 
 networks:
   app-network:

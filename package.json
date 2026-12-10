@@ -9,10 +9,8 @@
     "build:optimized": "NODE_ENV=production next build --webpack",
     "build:analyze": "ANALYZE=true NODE_ENV=production next build --webpack",
     "build:turbo": "next build",
-    "build:static": "NEXT_EXPORT=true next build --webpack",
-    "export": "npm run build:static && next export",
-    "export:static": "npm run build:static && next export -o static",
     "start": "next start -p 3011",
+    "payload": "payload",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -27,22 +25,33 @@
     "pre-commit": "npm run type-check && npm run lint && npm run format:check",
     "check:deps": "npx depcheck",
     "security:audit": "npm audit --audit-level moderate",
-    "seo:check": "node scripts/seo-check.mjs"
+    "seo:check": "node scripts/seo-check.mjs",
+    "generate:importmap": "npm run payload generate:importmap",
+    "generate:types": "npm run payload generate:types"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.38.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@next/third-parties": "16.5.1",
+    "@payloadcms/db-sqlite": "3.95.0",
+    "@payloadcms/next": "3.95.0",
+    "@payloadcms/richtext-lexical": "3.95.0",
+    "@payloadcms/translations": "3.95.0",
+    "@payloadcms/ui": "3.95.0",
     "axios": "^1.22.0",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.2",
+    "graphql": "^17.0.2",
     "next": "16.5.1",
     "next-themes": "^0.4.6",
+    "payload": "3.95.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "^7.93.0",
     "react-icons": "^5.7.0",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "web-vitals": "^6.2.3"
   },
   "devDependencies": {
@@ -81,7 +90,7 @@
     "webpack-bundle-analyzer": "^5.4.3"
   },
   "engines": {
-    "node": ">=26.0.0",
+    "node": ">=26.13.1",
     "npm": ">=9.0.0"
   },
   "overrides": {

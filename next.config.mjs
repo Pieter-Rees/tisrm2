@@ -1,14 +1,27 @@
-import { fileURLToPath } from 'url';
-import { dirname, resolve } from 'path';
+import { withPayload } from '@payloadcms/next/withPayload';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+/**
+ * Split-chunk test for JS from the given node_modules packages. CSS is left
+ * to Next, otherwise the Payload admin styles land in a shared chunk that
+ * every site page loads.
+ */
+const jsFrom = pattern => module =>
+  pattern.test(module.resource || '') &&
+  !/\.(css|scss|sass)$/.test(module.resource || '');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   distDir: 'build',
-  output: process.env.NEXT_EXPORT === 'true' ? 'export' : undefined,
-  trailingSlash: process.env.NEXT_EXPORT === 'true' ? true : false,
+  async headers() {
+    return [
+      {
+        // Uploaded CMS files are user content; never let a browser sniff a
+        // different type than the one sent.
+        source: '/api/:collection(afbeeldingen|bijlagen)/file/:path*',
+        headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
@@ -76,7 +89,7 @@ const nextConfig = {
       },
     ];
   },
-  images: process.env.NEXT_EXPORT === 'true' ? { unoptimized: true } : {
+  images: {
     formats: ['image/webp', 'image/avif'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -85,6 +98,12 @@ const nextConfig = {
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [],
+    // Site images under /public and CMS uploads, served by Payload at
+    // /api/afbeeldingen/file/…; no query strings.
+    localPatterns: [
+      { pathname: '/api/afbeeldingen/file/**', search: '' },
+      { pathname: '/**', search: '' },
+    ],
     unoptimized: false,
     loader: 'default',
     path: '/_next/image',
@@ -97,6 +116,9 @@ const nextConfig = {
     // typescript is aliased to @typescript/typescript6 for the compiler API;
     // @typescript/native provides tsc 7. Disable CLI mode so Next uses the API.
     useTypeScriptCli: false,
+    // Unknown URLs: the site and the Payload admin have separate root
+    // layouts, so the app-wide 404 is src/app/global-not-found.tsx.
+    globalNotFound: true,
     ...(process.env.TURBOPACK !== '1' && {
       optimizePackageImports: [
         'framer-motion',
@@ -124,7 +146,11 @@ const nextConfig = {
     },
   },
   compiler: {
-    removeConsole: process.env.NODE_ENV === 'production',
+    // Keep error and warn: Payload hooks and the job runner log through them.
+    removeConsole:
+      process.env.NODE_ENV === 'production'
+        ? { exclude: ['error', 'warn'] }
+        : false,
     reactRemoveProperties: process.env.NODE_ENV === 'production',
   },
   generateEtags: true,
@@ -163,15 +189,8 @@ const nextConfig = {
         minChunks: 1,
         cacheGroups: {
           ...config.optimization.splitChunks.cacheGroups,
-          styles: {
-            name: 'styles',
-            test: /\.(css|scss|sass)$/,
-            chunks: 'all',
-            enforce: true,
-            priority: 30,
-          },
           vendor: {
-            test: /[\\/]node_modules[\\/]/,
+            test: jsFrom(/[\\/]node_modules[\\/]/),
             name: 'vendors',
             chunks: 'all',
             priority: 10,
@@ -179,7 +198,7 @@ const nextConfig = {
             maxSize: 500000,
           },
           chakra: {
-            test: /[\\/]node_modules[\\/]@chakra-ui[\\/]/,
+            test: jsFrom(/[\\/]node_modules[\\/]@chakra-ui[\\/]/),
             name: 'chakra',
             chunks: 'all',
             priority: 25,
@@ -187,7 +206,7 @@ const nextConfig = {
             maxSize: 300000,
           },
           framer: {
-            test: /[\\/]node_modules[\\/]framer-motion[\\/]/,
+            test: jsFrom(/[\\/]node_modules[\\/]framer-motion[\\/]/),
             name: 'framer',
             chunks: 'all',
             priority: 25,
@@ -195,7 +214,7 @@ const nextConfig = {
             maxSize: 200000,
           },
           react: {
-            test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/,
+            test: jsFrom(/[\\/]node_modules[\\/](react|react-dom)[\\/]/),
             name: 'react',
             chunks: 'all',
             priority: 20,
@@ -214,11 +233,12 @@ const nextConfig = {
     }
 
     // Add webpack optimizations for all builds
+    // sideEffects stays at webpack's default: forcing it off drops the
+    // Payload admin's CSS imports.
     config.optimization.usedExports = true;
-    config.optimization.sideEffects = false;
 
     return config;
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig, { devBundleServerPackages: false });
