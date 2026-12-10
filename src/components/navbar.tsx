@@ -1,179 +1,195 @@
 'use client';
 
-import {
-  Box,
-  Button,
-  Flex,
-  HStack,
-  MenuContent,
-  MenuItem,
-  MenuRoot,
-  MenuTrigger,
-  VisuallyHidden,
-} from '@chakra-ui/react';
+import { Box, Flex, HStack } from '@chakra-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { memo } from 'react';
-import {
-  BsChevronDown,
-  BsFileText,
-  BsShield,
-  BsTelephone,
-} from 'react-icons/bs';
+import { BsChevronDown } from 'react-icons/bs';
 
-import { CONTACT_INFO, NAVIGATION_ROUTES } from '@/constants/app';
-import { SPACING_PATTERNS, SPACING_SCALE } from '@/constants/layout';
-import { primaryButtonStyles } from '@/styles/components/button.styles';
-// import {
-//   navbarContainerStyles,
-//   navbarLinksContainerStyles,
-//   navbarLinksListStyles,
-//   navbarLinkItemStyles,
-//   navbarLinkWrapperStyles,
-//   getNavbarLinkStyles,
-//   navbarActionsContainerStyles,
-//   navbarActionsButtonStyles,
-//   navbarMenuContentStyles,
-//   navbarMenuItemStyles,
-// } from '@/styles/components/navigation.styles';
-import type { NavigationLink } from '@/types/components';
-const NAVIGATION_LINKS: readonly NavigationLink[] = [
-  { href: NAVIGATION_ROUTES.home, label: 'Home' },
-  { href: NAVIGATION_ROUTES.insurance, label: 'Verzekeringen' },
-  { href: NAVIGATION_ROUTES.taxi, label: 'Taxi' },
-  { href: NAVIGATION_ROUTES.riskManagement, label: 'Risk Management' },
-  { href: NAVIGATION_ROUTES.about, label: 'Over ons' },
-  { href: NAVIGATION_ROUTES.downloads, label: 'Downloads' },
-  { href: NAVIGATION_ROUTES.contact, label: 'Contact' },
-] as const;
-const Navbar = memo(() => {
-  const pathname = usePathname();
+import { ButtonLink } from '@/components/ui/button-link';
+import { zakelijkMegaMenuId } from '@/components/zakelijk-mega-menu';
+import { NAVIGATION_ROUTES, PRIMARY_NAVIGATION } from '@/constants/app';
+import { SPACING_PATTERNS } from '@/constants/layout';
+import { navCtaGap } from '@/constants/spacing';
+import { DESIGN_BUTTON_STYLES } from '@/styles/components/button.styles';
 
-  return (
-    <Flex
-      alignItems="center"
-      gap={SPACING_PATTERNS.navigation.container}
-      width="full"
-      justifyContent="space-between"
-    >
-      <Box hideBelow="xl">
-        <HStack
-          gap={SPACING_PATTERNS.navigation.group}
-          alignItems="center"
-          fontSize={{ base: 'sm', '2xl': 'md' }}
-          fontWeight="medium"
-          listStyleType="none"
-          margin="0"
-          padding="0"
-        >
-          {NAVIGATION_LINKS.map(({ href, label }) => {
-            const isActive =
-              pathname === href || (href !== '/' && pathname.startsWith(href));
+export interface NavbarProps {
+  /** Mirrors the header chrome so the links stay legible over the dark hero. */
+  useLightChrome?: boolean;
+  isZakelijkMenuOpen?: boolean;
+  onZakelijkMenuEnter?: () => void;
+  onZakelijkMenuLeave?: () => void;
+  onZakelijkNavigate?: () => void;
+}
 
-            return (
-              <Box key={href}>
-                <Link href={href} aria-current={isActive ? 'page' : undefined}>
-                  <Box
-                    textDecoration="none"
-                    display="flex"
-                    alignItems="center"
-                    py={SPACING_PATTERNS.navigation.item}
-                    position="relative"
-                    color={isActive ? 'blue.700' : 'gray.700'}
-                    fontWeight={isActive ? '600' : '500'}
-                    borderBottom="2px solid"
-                    borderBottomColor={isActive ? 'blue.700' : 'transparent'}
-                    transition="all 0.2s ease-in-out"
-                    minH="6"
-                    _hover={
-                      !isActive ?
-                        {
-                          color: 'blue.700',
-                          borderBottomColor: 'blue.700',
-                          transform: 'translateY(-1px)',
-                        }
-                      : {}
-                    }
-                  >
-                    {label}
-                  </Box>
-                </Link>
-              </Box>
-            );
-          })}
-        </HStack>
-      </Box>
+/**
+ * Link set from testing (Home, Zakelijk, …); CTA pair from design (Offerte /
+ * Schade melden) with the design chrome colours.
+ */
+const Navbar = memo<NavbarProps>(
+  ({
+    useLightChrome = true,
+    isZakelijkMenuOpen = false,
+    onZakelijkMenuEnter,
+    onZakelijkMenuLeave,
+    onZakelijkNavigate,
+  }) => {
+    const pathname = usePathname();
 
-      <Box hideBelow="xl" position="relative">
-        <MenuRoot>
-          <MenuTrigger asChild>
-            <Button
-              {...primaryButtonStyles}
-              fontWeight="medium"
-              gap={SPACING_SCALE.xs}
-            >
-              Acties
-              <BsChevronDown />
-            </Button>
-          </MenuTrigger>
-          <MenuContent
-            position="absolute"
-            top="100%"
-            right="0"
-            mt="1"
-            minW="200px"
-            bg="white"
-            border="1px solid"
-            borderColor="gray.200"
-            borderRadius="md"
-            boxShadow="lg"
-            zIndex="dropdown"
+    function handleZakelijkEnter() {
+      onZakelijkMenuEnter?.();
+    }
+
+    function handleZakelijkLeave() {
+      onZakelijkMenuLeave?.();
+    }
+
+    function handleZakelijkNavigate() {
+      onZakelijkNavigate?.();
+    }
+
+    const linkColor = useLightChrome ? 'navy.700' : 'white';
+    const mutedColor = useLightChrome ? 'stone.700' : 'white';
+    const underlineColor = useLightChrome ? 'navy.700' : 'gold.400';
+    const dividerColor = useLightChrome ? 'stone.300' : 'whiteAlpha.400';
+    const primaryCtaStyles =
+      useLightChrome ?
+        DESIGN_BUTTON_STYLES.onLight
+      : DESIGN_BUTTON_STYLES.onDark;
+    const secondaryCtaStyles =
+      useLightChrome ?
+        DESIGN_BUTTON_STYLES.outlineOnLight
+      : DESIGN_BUTTON_STYLES.outlineOnDark;
+
+    return (
+      <Flex
+        alignItems="center"
+        gap={SPACING_PATTERNS.navigation.container}
+        width="full"
+        justifyContent="flex-end"
+      >
+        <Box hideBelow="xl">
+          <HStack
+            as="nav"
+            aria-label="Hoofdnavigatie"
+            gap={SPACING_PATTERNS.navigation.group}
+            alignItems="center"
+            fontSize={{ base: 'sm', '2xl': 'md' }}
+            fontWeight="medium"
+            listStyleType="none"
+            margin="0"
+            padding="0"
           >
-            <MenuItem
-              value="damage-report"
-              asChild
-              gap={SPACING_SCALE.xs}
-              _hover={{ bg: 'blue.50' }}
-              cursor="pointer"
-            >
-              <Link href={NAVIGATION_ROUTES.damageReport}>
-                <BsShield />
-                Schade melden
-              </Link>
-            </MenuItem>
-            <MenuItem
-              value="quote"
-              asChild
-              gap={SPACING_SCALE.xs}
-              _hover={{ bg: 'blue.50' }}
-              cursor="pointer"
-            >
-              <Link href={NAVIGATION_ROUTES.quote}>
-                <BsFileText />
-                Offerte aanvragen
-              </Link>
-            </MenuItem>
-            <MenuItem
-              value="call"
-              asChild
-              gap={SPACING_SCALE.xs}
-              _hover={{ bg: 'blue.50' }}
-              cursor="pointer"
-            >
-              <Link href={`tel:${CONTACT_INFO.phone}`}>
-                <BsTelephone />
-                Bel nu
-                <VisuallyHidden>
-                  - Call us for immediate assistance: {CONTACT_INFO.phone}
-                </VisuallyHidden>
-              </Link>
-            </MenuItem>
-          </MenuContent>
-        </MenuRoot>
-      </Box>
-    </Flex>
-  );
-});
+            {PRIMARY_NAVIGATION.map(({ href, label }) => {
+              const isActive =
+                pathname === href ||
+                (href !== '/' && pathname.startsWith(href));
+              const isZakelijk = href === NAVIGATION_ROUTES.businessInsurance;
+              const showEmphasis =
+                isActive || (isZakelijk && isZakelijkMenuOpen);
+              const zakelijkLinkProps =
+                isZakelijk ?
+                  {
+                    'aria-expanded': isZakelijkMenuOpen,
+                    'aria-controls': zakelijkMegaMenuId,
+                    onClick: handleZakelijkNavigate,
+                    onFocus: handleZakelijkEnter,
+                  }
+                : {};
+
+              return (
+                <Box
+                  key={href}
+                  onMouseEnter={isZakelijk ? handleZakelijkEnter : undefined}
+                  onMouseLeave={isZakelijk ? handleZakelijkLeave : undefined}
+                >
+                  <Link
+                    href={href}
+                    aria-current={isActive ? 'page' : undefined}
+                    {...zakelijkLinkProps}
+                  >
+                    <Box
+                      textDecoration="none"
+                      display="flex"
+                      alignItems="center"
+                      gap="1"
+                      py={SPACING_PATTERNS.navigation.item}
+                      position="relative"
+                      color={showEmphasis ? linkColor : mutedColor}
+                      fontWeight={isActive ? 'semibold' : 'medium'}
+                      borderBottom="2px solid"
+                      borderBottomColor={
+                        showEmphasis ? underlineColor : 'transparent'
+                      }
+                      transition="all 0.2s ease-in-out"
+                      minH="6"
+                      whiteSpace="nowrap"
+                      _hover={
+                        !isActive ?
+                          {
+                            color: linkColor,
+                            borderBottomColor: underlineColor,
+                            transform: 'translateY(-1px)',
+                          }
+                        : {}
+                      }
+                    >
+                      {label}
+                      {isZakelijk && (
+                        <Box
+                          as="span"
+                          aria-hidden="true"
+                          display="inline-flex"
+                          transform={
+                            isZakelijkMenuOpen ? 'rotate(180deg)' : (
+                              'rotate(0deg)'
+                            )
+                          }
+                          transition="transform 0.15s ease"
+                        >
+                          <BsChevronDown />
+                        </Box>
+                      )}
+                    </Box>
+                  </Link>
+                </Box>
+              );
+            })}
+          </HStack>
+        </Box>
+
+        <Flex
+          hideBelow="xl"
+          align="center"
+          gap={navCtaGap}
+          flexShrink={0}
+          pl="6"
+          ml="2"
+          borderLeft="1px solid"
+          borderColor={dividerColor}
+        >
+          <ButtonLink
+            href={NAVIGATION_ROUTES.quote}
+            size="sm"
+            px="5"
+            {...primaryCtaStyles}
+          >
+            Offerte
+          </ButtonLink>
+          <ButtonLink
+            href={NAVIGATION_ROUTES.damageReport}
+            size="sm"
+            px="4"
+            whiteSpace="nowrap"
+            {...secondaryCtaStyles}
+          >
+            Schade melden
+          </ButtonLink>
+        </Flex>
+      </Flex>
+    );
+  },
+);
 
 Navbar.displayName = 'Navbar';
 

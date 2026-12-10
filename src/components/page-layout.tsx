@@ -12,6 +12,7 @@ import {
   SPACING_PATTERNS,
 } from '@/constants/layout';
 import { HEADING_STYLES, SECTION_SPACING } from '@/constants/typography';
+import { headerOffset } from '@/styles/components/layout.styles';
 import {
   Box,
   Container,
@@ -47,31 +48,26 @@ export const PageLayout = ({
           gap={SPACING_PATTERNS.page.section}
           alignItems="start"
         >
-          <GridItem>
+          <GridItem minW="0">
             <Flex direction="column" gap={COMPONENT_SPACING.section.xs}>
               {(title || breadcrumb) && (
                 <FadeInUp>
                   <Flex
                     width="full"
-                    justify="space-between"
-                    align={{ base: 'flex-start', lg: 'center' }}
-                    direction={{ base: 'column', lg: 'row' }}
+                    align="flex-start"
+                    direction="column"
                     gap={SECTION_SPACING.small}
                   >
+                    {breadcrumb && (
+                      <Box as="nav" aria-label="Breadcrumb navigation" width="full">
+                        {breadcrumb}
+                      </Box>
+                    )}
+
                     {title && (
                       <Heading as="h1" {...HEADING_STYLES.h1}>
                         {title}
                       </Heading>
-                    )}
-
-                    {breadcrumb && (
-                      <Box
-                        as="nav"
-                        aria-label="Breadcrumb navigation"
-                        flexShrink={0}
-                      >
-                        {breadcrumb}
-                      </Box>
                     )}
                   </Flex>
                 </FadeInUp>
@@ -84,7 +80,7 @@ export const PageLayout = ({
           {showSidebar && (
             <GridItem hideBelow="xl">
               <SlideInRight delay={0.2}>
-                <Box position="sticky" top="100px">
+                <Box position="sticky" top={headerOffset}>
                   <ErrorBoundary>
                     <Suspense fallback={<Loading text="Loading sidebar..." />}>
                       <Sidebar />
