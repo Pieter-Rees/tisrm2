@@ -26,6 +26,7 @@ export default function LinkTile({
       as="li"
       direction="column"
       gap={SPACING_SCALE.xs}
+      minW="0"
       bg="white"
       border="1px solid"
       borderColor="gray.200"

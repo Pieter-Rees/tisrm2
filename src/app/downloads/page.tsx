@@ -27,6 +27,7 @@ export default function Downloads() {
       <PageHero
         title={PAGE_META.downloads.heading}
         description={INTRO_LEAD}
+        withoutImage
         ctaLabel="Neem contact op"
         ctaHref={NAVIGATION_ROUTES.contact}
       />

@@ -8,7 +8,6 @@ import ErrorBoundary from '@/components/error-boundary';
 import { UnifiedLayout } from '@/components/layout';
 import Loading from '@/components/loading';
 import MediaFrame, { PhotoVeil } from '@/components/media-frame';
-import MeldSchade from '@/components/meld-schade';
 import { COVER_HERO_MIN_HEIGHT } from '@/components/page-hero';
 import PageTransition from '@/components/page-transition';
 import PartnerLogos from '@/components/partner-logos';
@@ -112,10 +111,15 @@ export default function HomePageContent() {
             <Text {...PARAGRAPH_STYLES.lead} color="white">
               Onafhankelijk verzekeringsadvies in Amsterdam
             </Text>
-            <Flex gap="4" wrap="wrap">
+            <Flex
+              direction={{ base: 'column', md: 'row' }}
+              gap="4"
+              wrap="wrap"
+            >
               <ButtonLink
                 href={NAVIGATION_ROUTES.quote}
                 size="lg"
+                width={{ base: 'full', md: 'auto' }}
                 {...DESIGN_BUTTON_STYLES.onDark}
               >
                 Offerte aanvragen
@@ -123,9 +127,18 @@ export default function HomePageContent() {
               <ButtonLink
                 href={NAVIGATION_ROUTES.contact}
                 size="lg"
+                width={{ base: 'full', md: 'auto' }}
                 {...DESIGN_BUTTON_STYLES.outlineOnDark}
               >
                 Contact opnemen
+              </ButtonLink>
+              <ButtonLink
+                href={NAVIGATION_ROUTES.damageReport}
+                size="lg"
+                width={{ base: 'full', md: 'auto' }}
+                {...DESIGN_BUTTON_STYLES.outlineOnDark}
+              >
+                Schade melden
               </ButtonLink>
             </Flex>
           </Flex>
@@ -134,32 +147,6 @@ export default function HomePageContent() {
 
       <UnifiedLayout variant="page" showSidebar={true}>
         <Flex direction="column" gap={SECTION_SPACING.medium}>
-          <ErrorBoundary>
-            <Flex
-              hideFrom="xl"
-              direction="column"
-              gap="3"
-              overflow="visible"
-              minH="fit-content"
-            >
-              <Box bg="white" borderRadius="xl" boxShadow="sm">
-                <ButtonLink
-                  href={NAVIGATION_ROUTES.quote}
-                  width="full"
-                  size="lg"
-                  minH="14"
-                  borderRadius="xl"
-                  {...DESIGN_BUTTON_STYLES.onLight}
-                >
-                  Offerte aanvragen
-                </ButtonLink>
-              </Box>
-              <Box bg="white" borderRadius="xl" boxShadow="sm">
-                <MeldSchade />
-              </Box>
-            </Flex>
-          </ErrorBoundary>
-
           <Flex as="section" direction="column" gap={PROSE_STACK_GAP}>
             <Text {...PARAGRAPH_STYLES.lead}>
               TIS Risk Managers is een landelijk werkend assurantiekantoor

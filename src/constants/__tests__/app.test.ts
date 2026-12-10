@@ -97,7 +97,7 @@ describe('App Constants', () => {
       expect(EXTERNAL_LINKS.damageReport).toBe(
         'https://schade.emsclaimsengine.com/index.php?template=tis&view=consument.login#identificatie_vragen'
       );
-      expect(EXTERNAL_LINKS.gaId).toBe('G-3HPHN1BV1Q');
+      expect(EXTERNAL_LINKS.gaId).toBe('G-NP59CHTPR8');
     });
 
     it('should have valid URLs', () => {

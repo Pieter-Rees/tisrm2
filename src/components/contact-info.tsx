@@ -45,7 +45,10 @@ export default function ContactInfo({
 }: ContactInfoProps) {
   return (
     <>
-      <SimpleGrid gap={SPACING_PATTERNS.page.section}>
+      <SimpleGrid
+        columns={{ base: 1, lg: 2 }}
+        gap={SPACING_PATTERNS.page.section}
+      >
         <Box>
           <VStack alignItems="start" gap={SPACING_PATTERNS.navigation.item}>
             <Text color="text.primary">{contactInfo.address.street}</Text>

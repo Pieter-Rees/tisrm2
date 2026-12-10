@@ -55,6 +55,10 @@ const BRANCH_TILES: Record<
     description: 'Voor werkgevers met personeel in dienst',
     linkLabel: 'Naar verzuim en personeel',
   },
+  [NAVIGATION_ROUTES.ictCyber]: {
+    description: 'Voor ICT-dienstverleners en ondernemers met cyberrisico’s',
+    linkLabel: 'Naar ICT & Cyber',
+  },
 };
 
 /** Reused as the hero description, so it is no longer a body block. */

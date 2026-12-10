@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Button, Flex, Separator, VStack } from '@chakra-ui/react';
+import { Box, Button, Flex, VStack } from '@chakra-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { memo, useCallback, useEffect, useState } from 'react';
@@ -35,6 +35,21 @@ import { DESIGN_BUTTON_STYLES } from '@/styles/components/button.styles';
 import type { SidenavProps } from '@/types/components';
 
 const zakelijkMobileBranchesId = 'zakelijk-mobile-branches';
+
+// Shared box geometry for every drawer item, so the primary links, the
+// Zakelijke-branches toggle and the branch links all center their label the
+// same way. Chakra's `md` button size already fixes the height at 40px and
+// centers its content; adding `py` on top of that only shrinks the content box
+// below the 20px line box, so the label overflows instead of being laid out.
+const navItemStyles = {
+  width: 'full',
+  minH: '10',
+  alignItems: 'center',
+  justifyContent: 'center',
+  border: '1px solid',
+  borderRadius: 'md',
+  transition: 'all 0.2s ease-in-out',
+} as const;
 
 const Sidenav = memo<SidenavProps>(
   ({ showSideNav, handleToggle, className, 'data-testid': testId }) => {
@@ -77,14 +92,11 @@ const Sidenav = memo<SidenavProps>(
       return (
         <Button
           asChild
-          width="full"
+          {...navItemStyles}
           bg={isActive ? 'blue.50' : 'white'}
           color={isActive ? 'blue.900' : 'gray.700'}
           fontWeight={isActive ? 'semibold' : 'medium'}
-          border="1px solid"
           borderColor={isActive ? 'blue.700' : 'gray.200'}
-          borderRadius="md"
-          transition="all 0.2s ease-in-out"
           _hover={{
             bg: isActive ? 'blue.100' : 'gray.50',
             color: 'blue.900',
@@ -92,8 +104,6 @@ const Sidenav = memo<SidenavProps>(
             borderColor: 'blue.700',
           }}
           _active={{ bg: isActive ? 'blue.200' : 'gray.100' }}
-          justifyContent="center"
-          py={SPACING_SCALE.sm}
         >
           <Link
             href={href}
@@ -114,16 +124,11 @@ const Sidenav = memo<SidenavProps>(
         <Button
           key={route.href}
           asChild
-          width="full"
-          justifyContent="center"
+          {...navItemStyles}
           bg={isActive ? 'stone.100' : 'white'}
           color={isActive ? 'navy.900' : 'navy.700'}
           fontWeight={isActive ? 'semibold' : 'medium'}
-          border="1px solid"
           borderColor={isActive ? 'navy.700' : 'stone.300'}
-          borderRadius="md"
-          transition="all 0.2s ease-in-out"
-          py={SPACING_SCALE.sm}
           _hover={{
             bg: 'stone.100',
             color: 'navy.900',
@@ -148,71 +153,62 @@ const Sidenav = memo<SidenavProps>(
 
     function renderZakelijkItem(label: string, isActive: boolean) {
       return (
-        <>
-          <Flex gap="2" width="full" alignItems="stretch">
-            <Box flex="1" minW="0">
-              {renderPrimaryLink(
-                NAVIGATION_ROUTES.businessInsurance,
-                label,
-                isActive,
-              )}
-            </Box>
-            <Button
-              type="button"
-              aria-expanded={isZakelijkExpanded}
-              aria-controls={zakelijkMobileBranchesId}
-              aria-label={
-                isZakelijkExpanded ?
-                  'Verberg zakelijke branches'
-                : 'Toon zakelijke branches'
-              }
-              onClick={toggleZakelijkBranches}
-              variant="ghost"
-              alignSelf="stretch"
-              flexShrink={0}
-              minW="10"
-              px="3"
-              color="navy.700"
-              bg="white"
-              border="1px solid"
-              borderColor="stone.300"
-              borderRadius="md"
-              _hover={{
-                bg: 'stone.100',
-                color: 'navy.900',
-                borderColor: 'gold.400',
-              }}
-              _focusVisible={{
-                outline: '2px solid',
-                outlineColor: 'navy.700',
-                outlineOffset: '2px',
-              }}
+        <VStack alignItems="stretch" gap={SPACING_SCALE.sm} width="full">
+          {renderPrimaryLink(
+            NAVIGATION_ROUTES.businessInsurance,
+            label,
+            isActive,
+          )}
+          <Button
+            type="button"
+            aria-expanded={isZakelijkExpanded}
+            aria-controls={zakelijkMobileBranchesId}
+            aria-label={
+              isZakelijkExpanded ?
+                'Verberg zakelijke branches'
+              : 'Toon zakelijke branches'
+            }
+            onClick={toggleZakelijkBranches}
+            {...navItemStyles}
+            gap="2"
+            fontWeight="medium"
+            color="navy.700"
+            bg="white"
+            borderColor="stone.300"
+            _hover={{
+              bg: 'stone.100',
+              color: 'navy.900',
+              borderColor: 'gold.400',
+            }}
+            _focusVisible={{
+              outline: '2px solid',
+              outlineColor: 'navy.700',
+              outlineOffset: '2px',
+            }}
+          >
+            Zakelijke branches
+            <Box
+              as="span"
+              aria-hidden="true"
+              display="inline-flex"
+              alignItems="center"
+              transform={isZakelijkExpanded ? 'rotate(180deg)' : 'rotate(0deg)'}
+              transition="transform 0.15s ease"
             >
-              <Box
-                as="span"
-                aria-hidden="true"
-                display="inline-flex"
-                transform={
-                  isZakelijkExpanded ? 'rotate(180deg)' : 'rotate(0deg)'
-                }
-                transition="transform 0.15s ease"
-              >
-                <BsChevronDown size="20" />
-              </Box>
-            </Button>
-          </Flex>
+              <BsChevronDown size="20" />
+            </Box>
+          </Button>
           {isZakelijkExpanded && (
             <VStack
               id={zakelijkMobileBranchesId}
               alignItems="stretch"
-              gap="2"
-              mt="2"
+              gap={SPACING_SCALE.sm}
               width="full"
             >
               {BRANCH_ROUTES.map(renderBranchLink)}
             </VStack>
           )}
-        </>
+        </VStack>
       );
     }
 
@@ -222,18 +218,24 @@ const Sidenav = memo<SidenavProps>(
         data-testid={testId}
         position="fixed"
         top="0"
-        height="100vh"
+        // `dvh` keeps the drawer inside the visible viewport on iOS, where
+        // `100vh` reaches under the Safari toolbars and hides the footer.
+        height="100dvh"
         width={{ base: '85%', sm: '400px' }}
         maxW="400px"
         bg="white"
         boxShadow="2xl"
         zIndex={UI_CONSTANTS.zIndexes.modal}
         flexDirection="column"
-        transition="left 0.3s ease-in-out"
-        overflowY="auto"
+        // Transform (not `left`) — percentage `left` transitions are unreliable
+        // on iOS Safari and can leave the drawer stuck off-screen after open.
+        left="0"
+        transform={showSideNav ? 'translateX(0)' : 'translateX(-100%)'}
+        transition="transform 0.3s ease-in-out"
+        pointerEvents={showSideNav ? 'auto' : 'none'}
+        overflow="hidden"
         borderRight="1px solid"
         borderColor="gray.200"
-        left={showSideNav ? '0' : '-100%'}
         id="mobile-navigation"
         aria-hidden={!showSideNav}
         inert={!showSideNav}
@@ -260,16 +262,14 @@ const Sidenav = memo<SidenavProps>(
           </Button>
         </Box>
 
-        <Flex
-          flexDirection="column"
-          height="full"
-          justifyContent="center"
-          alignItems="center"
-          p={SPACING_PATTERNS.page.section}
-          pt={SPACING_PATTERNS.page.section}
-          gap={SPACING_PATTERNS.page.section}
-        >
-          <Box mb={SPACING_PATTERNS.navigation.item}>
+        <Flex flexDirection="column" height="full" minHeight="0" width="full">
+          <Flex
+            flexShrink={0}
+            justifyContent="center"
+            px={SPACING_SCALE.lg}
+            pt={SPACING_SCALE.md}
+            pb={SPACING_SCALE.sm}
+          >
             <Link
               href={NAVIGATION_ROUTES.home}
               onClick={handleLinkClick}
@@ -277,38 +277,44 @@ const Sidenav = memo<SidenavProps>(
             >
               <Logo width="180px" height="auto" />
             </Link>
+          </Flex>
+
+          {/* Only the link list scrolls, so the two call-to-action buttons
+              below stay on screen on short iPhone viewports. */}
+          <Box flex="1" minHeight="0" overflowY="auto" px={SPACING_SCALE.lg}>
+            <VStack
+              gap={SPACING_SCALE.sm}
+              alignItems="center"
+              width="full"
+              listStyleType="none"
+              margin="0"
+              padding="0"
+            >
+              {PRIMARY_NAVIGATION.map(({ href, label }) => {
+                const isActive =
+                  pathname === href ||
+                  (href !== '/' && pathname.startsWith(href));
+                const isZakelijk = href === NAVIGATION_ROUTES.businessInsurance;
+
+                return (
+                  <Box key={href} width="full">
+                    {isZakelijk ?
+                      renderZakelijkItem(label, isActive)
+                    : renderPrimaryLink(href, label, isActive)}
+                  </Box>
+                );
+              })}
+            </VStack>
           </Box>
 
           <VStack
-            gap={SPACING_PATTERNS.navigation.group}
-            alignItems="center"
+            flexShrink={0}
             width="full"
-            listStyleType="none"
-            margin="0"
-            padding="0"
-          >
-            {PRIMARY_NAVIGATION.map(({ href, label }) => {
-              const isActive =
-                pathname === href ||
-                (href !== '/' && pathname.startsWith(href));
-              const isZakelijk = href === NAVIGATION_ROUTES.businessInsurance;
-
-              return (
-                <Box key={href} width="full">
-                  {isZakelijk ?
-                    renderZakelijkItem(label, isActive)
-                  : renderPrimaryLink(href, label, isActive)}
-                </Box>
-              );
-            })}
-          </VStack>
-
-          <Separator borderColor="gray.300" width="80%" />
-
-          <VStack
-            width="full"
-            px={SPACING_SCALE.md}
-            mt={SPACING_SCALE.md}
+            borderTop="1px solid"
+            borderColor="gray.300"
+            px={SPACING_SCALE.lg}
+            pt={SPACING_SCALE.sm}
+            pb={SPACING_SCALE.md}
             gap={SPACING_SCALE.sm}
           >
             <ButtonLink

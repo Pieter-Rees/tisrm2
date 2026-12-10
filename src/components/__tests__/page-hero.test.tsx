@@ -54,6 +54,21 @@ describe('PageHero', () => {
     expect(hiddenBackground).toHaveTextContent('Foto volgt');
   });
 
+  it('renders title, description and CTA with withoutImage', () => {
+    const { container } = render(<PageHero {...baseProps} withoutImage />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: baseProps.title }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(baseProps.description)).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: baseProps.ctaLabel }),
+    ).toHaveAttribute('href', baseProps.ctaHref);
+    expect(screen.queryByText('Foto volgt')).toBeNull();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
+  });
+
   it('loads the cover hero image eagerly', () => {
     const { container } = render(
       <PageHero {...baseProps} image="/1.webp" imageAlt="Office entrance" />,

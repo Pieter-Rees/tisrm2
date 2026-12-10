@@ -48,7 +48,7 @@ export const PageLayout = ({
           gap={SPACING_PATTERNS.page.section}
           alignItems="start"
         >
-          <GridItem>
+          <GridItem minW="0">
             <Flex direction="column" gap={COMPONENT_SPACING.section.xs}>
               {(title || breadcrumb) && (
                 <FadeInUp>

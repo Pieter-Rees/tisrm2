@@ -223,6 +223,7 @@ export const SERVICE_TYPES = {
   liability: 'Aansprakelijkheidsverzekering',
   construction: 'CAR-verzekering en bouwverzekering',
   absence: 'Verzuimverzekering',
+  ictCyber: 'ICT- en cyberverzekering',
   personalInsurance: 'Particuliere verzekeringen',
   riskAdvice: 'Risicoadvies en risk management',
 } as const;

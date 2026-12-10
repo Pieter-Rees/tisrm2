@@ -71,12 +71,15 @@ export const getHeaderMenuButtonStyles = (
   },
 });
 
-// Mobile menu overlay styles
+// Stays below the header, otherwise it covers the menu button and swallows the
+// tap that closes the drawer. The drawer itself sits above both at `modal`.
 export const mobileMenuOverlayStyles: SystemStyleObject = {
   position: 'fixed',
   inset: '0',
   bg: 'blackAlpha.600',
-  zIndex: UI_CONSTANTS.zIndexes.modal - 10,
+  zIndex: UI_CONSTANTS.zIndexes.fixed - 10,
+  // iOS Safari only fires click on elements it treats as interactive.
+  cursor: 'pointer',
 };
 
 // Sidebar styles

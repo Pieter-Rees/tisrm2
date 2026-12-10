@@ -24,6 +24,7 @@ export const CONTACT_INFO = {
     postalCode: '1011 PZ',
     city: 'Amsterdam',
     country: 'Nederland',
+    coordinates: { latitude: 52.36803, longitude: 4.90572 },
   },
   postalBox: {
     box: 'Postbus 12887',
@@ -54,6 +55,7 @@ export const NAVIGATION_ROUTES = {
   liability: '/aansprakelijkheidsverzekering',
   construction: '/bouw-en-techniek',
   absence: '/verzuim-en-personeel',
+  ictCyber: '/ict-cyber',
   personalInsurance: '/particuliere-verzekeringen',
   riskAdvice: '/risicoadvies',
   knowledgeBase: '/kennisbank',
@@ -90,12 +92,13 @@ export const BRANCH_ROUTES = [
   { href: NAVIGATION_ROUTES.liability, label: 'Aansprakelijkheid' },
   { href: NAVIGATION_ROUTES.construction, label: 'Bouw en techniek' },
   { href: NAVIGATION_ROUTES.absence, label: 'Verzuim en personeel' },
+  { href: NAVIGATION_ROUTES.ictCyber, label: 'ICT & Cyber' },
 ] as const;
 
 export const EXTERNAL_LINKS = {
   damageReport:
     'https://schade.emsclaimsengine.com/index.php?template=tis&view=consument.login#identificatie_vragen',
-  gaId: 'G-3HPHN1BV1Q',
+  gaId: 'G-NP59CHTPR8',
 } as const;
 
 export const UI_CONSTANTS = {

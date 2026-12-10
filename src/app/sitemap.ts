@@ -74,6 +74,11 @@ const marketingRoutes: Array<{
     priority: 0.8,
   },
   {
+    path: NAVIGATION_ROUTES.ictCyber,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  {
     path: NAVIGATION_ROUTES.personalInsurance,
     changeFrequency: 'monthly',
     priority: 0.8,

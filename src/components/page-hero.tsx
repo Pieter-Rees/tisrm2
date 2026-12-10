@@ -30,6 +30,8 @@ export interface PageHeroProps {
   description?: string;
   /** Leave out while the photo choice is still open; the hero shows a placeholder. */
   image?: string;
+  /** This hero is photo-free by design, so render solid navy instead of the placeholder. */
+  withoutImage?: boolean;
   imageAlt?: string;
   /** CSS `object-position` focal point for the cover crop. */
   imagePosition?: string;
@@ -44,6 +46,7 @@ const PageHero = ({
   title,
   description,
   image,
+  withoutImage = false,
   imageAlt,
   imagePosition,
   frame = 'cover',
@@ -54,6 +57,7 @@ const PageHero = ({
 }: PageHeroProps) => {
   const resolvedFrame = resolveFrame(image, frame);
   const isCover = resolvedFrame === 'cover';
+  const showPlaceholder = isCover && !image && !withoutImage;
   const alt = imageAlt || title;
 
   return (
@@ -63,22 +67,23 @@ const PageHero = ({
       minHeight={isCover ? minHeight : 'auto'}
       overflow="hidden"
       mb="0"
-      bg={isCover ? undefined : 'navy.800'}
+      bg={isCover && image ? undefined : 'navy.800'}
     >
-      {isCover && (
+      {isCover && image && (
         <Box position="absolute" inset="0" aria-hidden="true">
-          {image ?
-            <>
-              <MediaFrame
-                src={image}
-                alt=""
-                height="100%"
-                {...(imagePosition && { objectPosition: imagePosition })}
-                priority
-              />
-              <PhotoVeil />
-            </>
-          : <MediaPlaceholder onDark aspectRatio="auto" contentAlign="top" />}
+          <MediaFrame
+            src={image}
+            alt=""
+            height="100%"
+            {...(imagePosition && { objectPosition: imagePosition })}
+            priority
+          />
+          <PhotoVeil />
+        </Box>
+      )}
+      {showPlaceholder && (
+        <Box position="absolute" inset="0" aria-hidden="true">
+          <MediaPlaceholder onDark aspectRatio="auto" contentAlign="top" />
         </Box>
       )}
       <Container

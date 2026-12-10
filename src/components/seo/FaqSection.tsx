@@ -54,7 +54,7 @@ export function FaqSection({
                 '& *': { cursor: 'pointer' },
               }}
             >
-              <Span flex="1" {...HEADING_STYLES.h4} mb="0">
+              <Span flex="1" minW="0" {...HEADING_STYLES.h4} mb="0">
                 {faq.question}
               </Span>
               <Accordion.ItemIndicator />

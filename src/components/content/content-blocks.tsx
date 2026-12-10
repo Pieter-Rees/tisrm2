@@ -112,7 +112,7 @@ export function DataTable({
   rows: readonly (readonly string[])[];
 }) {
   return (
-    <Box overflowX="auto" width="full">
+    <Box overflowX="auto" width="full" minW="0">
       <Box
         as="table"
         {...PARAGRAPH_STYLES.bodySmall}

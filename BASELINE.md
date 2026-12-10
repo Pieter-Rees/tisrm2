@@ -30,7 +30,7 @@ Existing brand and contact data already in the repo (`src/constants/app.ts`), re
 - Visiting address `Muiderstraat 1, 1011 PZ Amsterdam, Nederland`
 - Postal address `Postbus 12887, 1100 AW Amsterdam`
 - LinkedIn `https://www.linkedin.com/company/tisrm/` (used in the footer, contact block, and `sameAs` of the organization schema)
-- GA measurement id `G-3HPHN1BV1Q`
+- GA measurement id `G-NP59CHTPR8`
 - No KvK or AFM number exists in the repo; none was invented here.
 
 Logo and social image:

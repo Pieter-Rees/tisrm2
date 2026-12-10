@@ -19,11 +19,6 @@ jest.mock('@/components/talker', () => ({
   default: () => null,
 }));
 
-jest.mock('@/components/meld-schade', () => ({
-  __esModule: true,
-  default: () => null,
-}));
-
 jest.mock('@/components/seo/HomeFaq', () => ({
   HomeFaq: () => null,
 }));

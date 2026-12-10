@@ -4,6 +4,7 @@ import { Box, Flex, Grid, GridItem, Heading } from '@chakra-ui/react';
 
 import Breadcrumb from '@/components/breadcrumb';
 import ContactInfo from '@/components/contact-info';
+import ContactMap from '@/components/contact-map';
 import { ContentBlocks, PageCta, SectionImage } from '@/components/content';
 import { UnifiedLayout } from '@/components/layout';
 import Logo from '@/components/logo';
@@ -71,7 +72,7 @@ export default function Contact() {
       <PageHero
         title={PAGE_META.contact.heading}
         description="Heeft u vragen over uw verzekeringen, wilt u een offerte aanvragen of persoonlijk advies ontvangen? Neem gerust contact op met TIS Risk Managers. Wij helpen u graag verder."
-        image="/images/contact-baxter-building-muiderstraat.jpg"
+        image="/buitenkantBaxter.jpg"
         ctaLabel="Offerte aanvragen"
         ctaHref={NAVIGATION_ROUTES.quote}
       />
@@ -112,6 +113,13 @@ export default function Contact() {
               />
             </GridItem>
           </Grid>
+
+          <Flex as="section" direction="column" gap={PROSE_STACK_GAP}>
+            <Heading as="h2" {...HEADING_STYLES.h2} mb="0">
+              Locatie
+            </Heading>
+            <ContactMap />
+          </Flex>
 
           <Box as="section">
             <ContentBlocks blocks={openingHoursBlocks} />

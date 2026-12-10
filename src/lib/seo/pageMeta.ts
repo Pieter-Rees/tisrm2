@@ -62,6 +62,13 @@ export const PAGE_META = {
     heading: 'Ziekteverzuim en personeel',
     path: NAVIGATION_ROUTES.absence,
   },
+  ictCyber: {
+    title: 'ICT- en cyberverzekering | TIS Risk Managers',
+    description:
+      'Verzekeringen voor ICT-bedrijven en cyberrisico’s: beroepsaansprakelijkheid, datalekken, bedrijfsstilstand en herstelkosten. Bel 020 636 8191.',
+    heading: 'Verzekeringen voor ICT-bedrijven en cyberrisico’s',
+    path: NAVIGATION_ROUTES.ictCyber,
+  },
   personalInsurance: {
     title: 'Particuliere verzekeringen | TIS Risk Managers',
     description:

@@ -41,13 +41,7 @@ const LOGO_BOX_HEIGHT = '60px';
 
 export default function PartnerLogos() {
   return (
-    <Flex
-      as="section"
-      direction="column"
-      gap={PROSE_STACK_GAP}
-      bg="white"
-      p={{ base: '4', md: '6' }}
-    >
+    <Flex as="section" direction="column" gap={PROSE_STACK_GAP}>
       <Heading as="h2" {...HEADING_STYLES.h2} mb="0">
         Onze verzekeraars en partners
       </Heading>

@@ -110,7 +110,7 @@ const UnifiedLayout = memo<UnifiedLayoutProps>(
             : layoutGridStyles.withoutSidebar)}
             gap={gap}
           >
-            <GridItem>
+            <GridItem minW="0">
               <Flex
                 flexDirection="column"
                 gap={COMPONENT_SPACING.section.xs}
@@ -119,6 +119,7 @@ const UnifiedLayout = memo<UnifiedLayoutProps>(
                   <Flex
                     as="header"
                     width="full"
+                    minW="0"
                     alignItems="flex-start"
                     flexDirection="column"
                     gap={SECTION_SPACING.small}

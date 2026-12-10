@@ -10,6 +10,7 @@ export const HEADING_STYLES = {
     color: 'text.primary',
     letterSpacing: 'tight',
     fontVariationSettings: HEADING_VARIATION,
+    overflowWrap: 'anywhere',
     mb: '4',
   },
   h2: {
@@ -20,6 +21,7 @@ export const HEADING_STYLES = {
     color: 'text.primary',
     letterSpacing: 'tight',
     fontVariationSettings: HEADING_VARIATION,
+    overflowWrap: 'anywhere',
     mb: '2',
   },
   h3: {
@@ -30,6 +32,7 @@ export const HEADING_STYLES = {
     color: 'text.primary',
     letterSpacing: 'tight',
     fontVariationSettings: HEADING_VARIATION,
+    overflowWrap: 'anywhere',
     mb: '2',
   },
   h4: {
@@ -40,6 +43,7 @@ export const HEADING_STYLES = {
     color: 'text.primary',
     letterSpacing: 'tight',
     fontVariationSettings: HEADING_VARIATION,
+    overflowWrap: 'anywhere',
     mb: '2',
   },
   h5: {
@@ -50,6 +54,7 @@ export const HEADING_STYLES = {
     color: 'text.primary',
     letterSpacing: 'tight',
     fontVariationSettings: HEADING_VARIATION,
+    overflowWrap: 'anywhere',
     mb: '2',
   },
   /** Hero-only editorial display type */
@@ -61,6 +66,7 @@ export const HEADING_STYLES = {
     letterSpacing: '-0.035em',
     color: 'text.primary',
     fontVariationSettings: HEADING_VARIATION,
+    overflowWrap: 'anywhere',
     mb: '4',
   },
   quote: {
@@ -72,6 +78,7 @@ export const HEADING_STYLES = {
     letterSpacing: '-0.03em',
     color: 'text.primary',
     fontVariationSettings: HEADING_VARIATION,
+    overflowWrap: 'anywhere',
     mb: '2',
   },
   /** Small uppercase label above a heading */
